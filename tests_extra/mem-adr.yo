@@ -1,0 +1,4 @@
+                            | # 访存越界：mrmovq -8(%rax)，地址为负 -> ADR
+0x000: 6300                 |   xorq %rax,%rax
+0x002: 5030fffffffffffffff8 |   mrmovq -8(%rax),%rbx
+0x00c: 00                   |   halt

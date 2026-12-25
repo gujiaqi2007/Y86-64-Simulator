@@ -1,0 +1,38 @@
+﻿  #     PC  指令                             ->PC  STAT 变化
+------------------------------------------------------------------------------------------------
+  0      0  irmovq stack, %rsp  	# Set u     10  AOK  rsp=512
+  1     10  call main		# Execute main pr     56  AOK  rsp=504, mem[0x1f8]=19
+  2     56  main:	irmovq array,%rdi          66  AOK  rdi=24
+  3     66  irmovq $4,%rsi                   76  AOK  rsi=4
+  4     76  call sum		# sum(array, 4)        86  AOK  rsp=496, mem[0x1f0]=85
+  5     86  sum:	irmovq $8,%r8        #      96  AOK  r8=8
+  6     96  irmovq $1,%r9	     # Constan    106  AOK  r9=1
+  7    106  xorq %rax,%rax	     # sum =     108  AOK  
+  8    108  andq %rsi,%rsi	     # Set CC    110  AOK  
+  9    110  jmp     test         # Goto     135  AOK  
+ 10    135  test:	jne    loop          #    119  AOK  
+ 11    119  loop:	mrmovq (%rdi),%r10   #    129  AOK  r10=55835426829
+ 12    129  addq %r10,%rax       # Add t    131  AOK  rax=55835426829
+ 13    131  addq %r8,%rdi        # start    133  AOK  rdi=32
+ 14    133  subq %r9,%rsi        # count    135  AOK  rsi=3
+ 15    135  test:	jne    loop          #    119  AOK  
+ 16    119  loop:	mrmovq (%rdi),%r10   #    129  AOK  r10=824646303936
+ 17    129  addq %r10,%rax       # Add t    131  AOK  rax=880481730765
+ 18    131  addq %r8,%rdi        # start    133  AOK  rdi=40
+ 19    133  subq %r9,%rsi        # count    135  AOK  rsi=2
+ 20    135  test:	jne    loop          #    119  AOK  
+ 21    119  loop:	mrmovq (%rdi),%r10   #    129  AOK  r10=12094812457728
+ 22    129  addq %r10,%rax       # Add t    131  AOK  rax=12975294188493
+ 23    131  addq %r8,%rdi        # start    133  AOK  rdi=48
+ 24    133  subq %r9,%rsi        # count    135  AOK  rsi=1
+ 25    135  test:	jne    loop          #    119  AOK  
+ 26    119  loop:	mrmovq (%rdi),%r10   #    129  AOK  r10=175924544839680
+ 27    129  addq %r10,%rax       # Add t    131  AOK  rax=188899839028173
+ 28    131  addq %r8,%rdi        # start    133  AOK  rdi=56
+ 29    133  subq %r9,%rsi        # count    135  AOK  rsi=0
+ 30    135  test:	jne    loop          #    144  AOK  
+ 31    144  ret                  # Retur     85  AOK  rsp=504
+ 32     85  ret                              19  AOK  rsp=512
+ 33     19  halt			# Terminate program       19  HLT  
+
+共 34 条指令，结束状态 STAT=2，PC=19

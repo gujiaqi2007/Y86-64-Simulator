@@ -1,0 +1,4 @@
+                            | # 非法指令：执行到 .byte 0xFF 必须报 INS 并停机
+0x000: 30f00100000000000000 |   irmovq $1,%rax
+0x00a: ff                   |   .byte 0xFF
+0x00b: 00                   |   halt
